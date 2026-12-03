@@ -312,7 +312,7 @@ export function s17({ T, scene }) {
 <div class="s17-c" id="s17-name">${name}</div><div id="s17-rule"></div>
 <div class="s17-c" id="s17-t1">${l1.html}</div><div class="s17-c" id="s17-t2">${l2.html}</div>
 <div id="s17-url"><span id="s17-urls">hah26-lastcommit.vercel.app</span></div>
-<div class="s17-c" id="s17-team">Team LastCommit &nbsp;·&nbsp; Hack After Hours 2026 &nbsp;·&nbsp; EdTech / Future of Learning</div>`;
+<div class="s17-c" id="s17-team">Bilal Feroz &nbsp;·&nbsp; Umar &nbsp;·&nbsp; Fuad</div>`;
   const on = t('bk-name', 'Prayog');
   const js = `
 ${'Prayog'.split('').map((_, i) => `tl.fromTo("#s17-n${i}", { opacity: 0, filter: "blur(14px)", y: 26 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.42, ease: "expo.out" }, ${(on + i * 0.075).toFixed(3)});`).join('\n')}

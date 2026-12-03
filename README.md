@@ -2,9 +2,7 @@
 
 **A physics textbook that performs its own experiments, and learns its reader.**
 
-Team LastCommit · Hack After Hours 2026 · Track: **EdTech / Future of Learning**
-
-**Try it now:** https://hah26-lastcommit.vercel.app  ·  **Pitch deck:** [pitch/Prayog-pitch.pdf](pitch/Prayog-pitch.pdf)  ·  **Code map:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+**Try it now:** https://hah26-lastcommit.vercel.app  ·  **Code map:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
 ![One spread of the book: the lesson on the left, the live 3D figure on the right](docs/screenshots/spread.jpg)
 
@@ -28,23 +26,9 @@ opens in a browser.
 
 **See it in 30 seconds:** open the link above, click once to switch on the lamp, and watch.
 
-### Where to find what the guidelines ask for
-
-| Required | Where |
-|---|---|
-| 1. The problem and the chosen track | [Section 1](#1-the-problem-and-our-track) |
-| 2. The solution and its architecture | [Section 2](#2-our-solution-and-its-architecture) |
-| 3. The AI / data component: what, why, how tested | [Section 3](#3-the-ai-and-data-component) |
-| 4. Datasets, models, libraries and APIs, with credit and licences | [Section 4](#4-datasets-models-libraries-and-apis) |
-| 5. Team members and roles | [Section 5](#5-team-members-and-roles) |
-| A runnable prototype with setup instructions | [Run it yourself](#run-it-yourself) |
-| Pitch deck as a PDF in `/pitch` | [pitch/Prayog-pitch.pdf](pitch/Prayog-pitch.pdf) |
-
 ---
 
-## 1. The problem and our track
-
-**Track: EdTech / Future of Learning.**
+## 1. The problem
 
 Physics in Class XI and XII is taught from still pictures of moving things. A student sees one
 printed parabola, memorises the formula beside it and moves on. Three things go wrong.
@@ -61,7 +45,7 @@ misunderstandings from a stack of marked answers.
 
 ---
 
-## 2. Our solution and its architecture
+## 2. Solution and architecture
 
 ### How one lesson works
 
@@ -353,7 +337,7 @@ a suspected wrong idea. No name, no account, no history.
   and is never recorded as the reader's own experiment.
 
 **Not measured yet:** the quality of Claude's sentences at scale. They are held to one sentence and
-tied to the answer key because we could not grade them in a weekend. A reply takes about 4 to 7
+tied to the answer key. Evaluation at scale is planned. A reply takes about 4 to 7
 seconds; the verdict itself is instant.
 
 ### C. Is the physics right?
@@ -387,7 +371,7 @@ compares what they do with the textbook formula. Current result: **22 of 22 agre
 The pendulum integrates the real equation θ″ = −(g/L) sin θ, which is why a wide swing takes
 measurably longer than the textbook formula says. The orbit uses a symplectic (leapfrog) step: for
 orbits that stay near the page (up to 9.5 km/s) its energy drifts by less than one part in 10⁵ per
-revolution. This check caught one real error during the event: the induced emf had been capped,
+revolution. This check caught one error during development: the induced emf had been capped,
 which broke its proportionality to speed and to the number of turns.
 
 </details>
@@ -406,7 +390,7 @@ which broke its proportionality to speed and to the number of turns.
 | Bayesian Knowledge Tracing | the mastery model (implemented from the paper in `bkt.js`) | Corbett & Anderson, 1995 [2] |
 | [Claude API](https://www.anthropic.com/api) (Anthropic), model `claude-opus-5-5` | the pencilled reply to an answer, and "Ask the book" | commercial API, used with the team's own key under Anthropic's terms |
 | [`@anthropic-ai/sdk`](https://github.com/anthropics/anthropic-sdk-typescript) 1.15.0 | calling the Claude API from the server function | Apache-2.0, © Anthropic |
-| [ElevenLabs](https://elevenlabs.io) text-to-speech, voice "Alice", model Eleven v4 | the narration: seven clips generated once, during the event, from scripts we wrote (the text is in `src/engine/voice.js`) | generated on the team's ElevenLabs account and used under its terms |
+| [ElevenLabs](https://elevenlabs.io) text-to-speech, voice "Alice", model Eleven v4 | the narration: seven clips generated from scripts we wrote (the text is in `src/engine/voice.js`) | generated on the team's ElevenLabs account and used under its terms |
 
 - **Datasets:** none from outside. The evaluation uses simulated learners made by
   `src/tutor/sim.js`; the generator and its settings are in this repository.
@@ -417,7 +401,6 @@ which broke its proportionality to speed and to the number of turns.
   other sound is synthesised in code.
 - **Syllabus:** chapter titles and numbers are those of the NCERT Class XI and XII physics
   textbooks. No textbook text or figures are reproduced.
-- All code in this repository was written during the event.
 
 [1] R. R. Hake, "Interactive-engagement versus traditional methods: a six-thousand-student survey
 of mechanics test data for introductory physics courses", *American Journal of Physics* 66, 64
@@ -428,9 +411,7 @@ knowledge", *User Modeling and User-Adapted Interaction* 4, 253 (1995).
 
 ---
 
-## 5. Team members and roles
-
-**Team LastCommit**
+## 5. Contributors
 
 | Member | GitHub | Role | Owns |
 |---|---|---|---|
@@ -491,7 +472,7 @@ Handy addresses: add `?s=3` to open straight at spread 3, `?check=1` to run the 
 
 ---
 
-## What we would build next
+## Roadmap
 
 - The rest of the syllabus. The engine needs one file per lesson.
 - A teacher's view: the same model, added up over a class, showing which wrong idea to address
